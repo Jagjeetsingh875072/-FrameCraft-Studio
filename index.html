@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrameCraft Studio | Premium Video Editing Agency</title>
+  <meta name="description" content="FrameCraft Studio creates premium edits for wedding films, AI videos, short-form videos, long-form content, music videos, and commercial ads.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #03050c;
+      --bg-2: #070b17;
+      --panel: rgba(10, 18, 34, .58);
+      --panel-solid: #0a1222;
+      --panel-bright: #101c34;
+      --ink: #f6fbff;
+      --soft: #b8c9df;
+      --muted: #74879f;
+      --line: rgba(185, 214, 255, .16);
+      --blue: #2f7dff;
+      --cyan: #40e3ff;
+      --violet: #8a6bff;
+      --lime: #a8ffcb;
+      --shadow: rgba(0, 0, 0, .38);
+      --body: "Inter", Arial, sans-serif;
+      --display: "Space Grotesk", Arial, sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #02040a 0%, var(--bg) 48%, #050814 100%);
+      font-family: var(--body);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vh -12vw auto;
+      height: 74vh;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 16% 28%, rgba(47, 125, 255, .34), transparent 36%),
+        radial-gradient(ellipse at 64% 0%, rgba(64, 227, 255, .18), transparent 34%),
+        radial-gradient(ellipse at 88% 22%, rgba(138, 107, 255, .24), transparent 30%),
+        linear-gradient(135deg, rgba(47, 125, 255, .18), transparent 42%);
+      filter: blur(66px);
+      transform: translateZ(0);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    section { scroll-margin-top: 6rem; }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      z-index: 30;
+      width: min(1180px, calc(100% - 40px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+      padding: .72rem .85rem .72rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(4, 8, 18, .62);
+      box-shadow: 0 18px 56px rgba(0, 0, 0, .24);
+      backdrop-filter: blur(22px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      min-width: max-content;
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #02050c;
+      box-shadow: 0 0 34px rgba(64, 227, 255, .32);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(2, 5, 12, .6);
+      border-radius: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(.7rem, 1.8vw, 1.3rem);
+      color: var(--soft);
+      font-size: .74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .nav-links a {
+      padding: .65rem .1rem;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .62rem;
+      min-height: 44px;
+      padding: .78rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--ink);
+      font-size: .76rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      cursor: pointer;
+      transition: transform .25s var(--ease), border-color .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .button.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #02050c;
+      box-shadow: 0 18px 44px rgba(47, 125, 255, .28);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(64, 227, 255, .6);
+    }
+
+    .button svg {
+      width: 1rem;
+      height: 1rem;
+      fill: currentColor;
+      flex: 0 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 94svh;
+      display: grid;
+      align-items: center;
+      padding: 8.4rem 0 4rem;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 10rem -16vw auto;
+      height: 30rem;
+      z-index: -2;
+      background: linear-gradient(100deg, rgba(64, 227, 255, .12), rgba(47, 125, 255, .28), rgba(138, 107, 255, .18));
+      filter: blur(42px);
+      transform: rotate(-7deg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, .78fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .62rem;
+      margin-bottom: 1rem;
+      color: var(--cyan);
+      font-size: .76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .hero h1 {
+      max-width: 740px;
+      font-family: var(--display);
+      font-size: clamp(3.35rem, 7.2vw, 6.7rem);
+      line-height: .88;
+      letter-spacing: -.07em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--ink), var(--cyan) 42%, var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin-top: 1.25rem;
+      color: var(--soft);
+      font-size: clamp(1rem, 1.6vw, 1.16rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 1.8rem;
+    }
+
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: .56rem .74rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .035);
+      color: var(--soft);
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .studio-visual {
+      position: relative;
+      min-height: 560px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), transparent 26%),
+        rgba(5, 12, 25, .72);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .36);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .studio-visual::before {
+      content: "";
+      position: absolute;
+      inset: -4rem -6rem auto;
+      height: 20rem;
+      background: radial-gradient(ellipse at center, rgba(64, 227, 255, .42), transparent 62%);
+      filter: blur(28px);
+    }
+
+    .monitor {
+      position: absolute;
+      inset: 36px 28px auto;
+      height: 262px;
+      border: 1px solid rgba(185, 214, 255, .18);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #030711;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03), 0 26px 70px rgba(0,0,0,.42);
+    }
+
+    .monitor img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: hue-rotate(185deg) saturate(1.28) brightness(.82) contrast(1.08);
+      opacity: .78;
+    }
+
+    .monitor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(3, 7, 17, .82), transparent 42%),
+        linear-gradient(180deg, transparent 44%, rgba(3, 7, 17, .88));
+    }
+
+    .timeline {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 42px;
+      display: grid;
+      gap: .75rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(3, 7, 17, .68);
+      backdrop-filter: blur(16px);
+    }
+
+    .timeline-head,
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .timeline-head strong,
+    .metric-row strong {
+      color: var(--ink);
+    }
+
+    .tracks {
+      display: grid;
+      gap: .5rem;
+    }
+
+    .track {
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .07);
+      overflow: hidden;
+    }
+
+    .track span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+    }
+
+    .track:nth-child(2) span {
+      width: 72%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .track:nth-child(3) span {
+      width: 54%;
+      background: linear-gradient(90deg, var(--violet), var(--blue));
+    }
+
+    .floating-metric {
+      position: absolute;
+      right: 24px;
+      top: 224px;
+      width: min(230px, calc(100% - 48px));
+      padding: 1rem;
+      border: 1px solid rgba(64, 227, 255, .24);
+      border-radius: 20px;
+      background: rgba(7, 15, 31, .76);
+      box-shadow: 0 20px 70px rgba(0,0,0,.42);
+      backdrop-filter: blur(16px);
+    }
+
+    .metric-big {
+      margin-top: .35rem;
+      font-family: var(--display);
+      font-size: 3rem;
+      line-height: .95;
+      letter-spacing: -.05em;
+    }
+
+    .metric-big span { color: var(--cyan); }
+
+    .marquee {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: rgba(3, 7, 17, .72);
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee span {
+      display: inline-flex;
+      align-items: center;
+      padding: 1rem 1.45rem;
+      color: var(--soft);
+      font-family: var(--display);
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+    .marquee i {
+      width: 7px;
+      height: 7px;
+      margin-inline: .3rem;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    .section {
+      padding: clamp(3.8rem, 7vw, 6rem) 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title {
+      max-width: 760px;
+      font-family: var(--display);
+      font-size: clamp(2.3rem, 5.3vw, 5.2rem);
+      line-height: .94;
+      letter-spacing: -.06em;
+    }
+
+    .section-kicker {
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(280px, .55fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .intro-copy {
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(16, 28, 52, .7), rgba(5, 11, 24, .72));
+      backdrop-filter: blur(18px);
+    }
+
+    .intro-copy p {
+      max-width: 760px;
+      color: var(--soft);
+      font-size: clamp(1.04rem, 1.6vw, 1.25rem);
+    }
+
+    .intro-copy p + p { margin-top: 1rem; }
+    .intro-copy strong { color: var(--ink); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--line);
+    }
+
+    .stat {
+      min-height: 10rem;
+      padding: 1.2rem;
+      background: rgba(8, 16, 31, .78);
+    }
+
+    .stat b {
+      display: block;
+      color: var(--cyan);
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: .9;
+      letter-spacing: -.05em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: .85rem;
+      color: var(--muted);
+      font-size: .73rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+    }
+
+    .service {
+      position: relative;
+      min-height: 232px;
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(18, 33, 61, .58), rgba(4, 9, 20, .72));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .service::before {
+      content: "";
+      position: absolute;
+      inset: auto -34% -54%;
+      height: 12rem;
+      background: linear-gradient(90deg, rgba(47, 125, 255, .25), rgba(64, 227, 255, .2));
+      filter: blur(34px);
+    }
+
+    .service.wide { grid-column: span 8; }
+
+    .service-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: rgba(64, 227, 255, .12);
+      color: var(--cyan);
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .service h3 {
+      position: relative;
+      max-width: 430px;
+      margin-top: 3.2rem;
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3.3vw, 3.1rem);
+      line-height: .96;
+      letter-spacing: -.05em;
+    }
+
+    .service p {
+      position: relative;
+      max-width: 560px;
+      margin-top: .75rem;
+      color: var(--soft);
+    }
+
+    .process {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .preview-stage {
+      min-height: 470px;
+      position: relative;
+      overflow: hidden;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.055), transparent 28%),
+        linear-gradient(145deg, rgba(14, 27, 52, .68), rgba(4, 9, 20, .72));
+    }
+
+    .preview-stage::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      background:
+        linear-gradient(90deg, rgba(3, 5, 12, .84), rgba(3, 5, 12, .18)),
+        url("assets/hero-studio.png") center / cover;
+      filter: hue-rotate(185deg) saturate(1.25) brightness(.72);
+    }
+
+    .preview-stage::after {
+      content: "";
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 34px;
+      height: 48px;
+      border: 1px solid rgba(185, 214, 255, .18);
+      border-radius: 18px;
+      background:
+        linear-gradient(90deg, var(--cyan) 0 23%, transparent 23% 27%, var(--blue) 27% 62%, transparent 62% 67%, var(--violet) 67% 88%, transparent 88%),
+        rgba(3, 7, 17, .74);
+      box-shadow: 0 18px 44px rgba(0,0,0,.28);
+    }
+
+    .preview-content {
+      position: relative;
+      z-index: 1;
+      max-width: 470px;
+    }
+
+    .preview-content h3 {
+      margin-top: 5.6rem;
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.1vw, 3rem);
+      line-height: .96;
+      letter-spacing: -.06em;
+    }
+
+    .preview-content p {
+      margin-top: .8rem;
+      color: var(--soft);
+      max-width: 420px;
+    }
+
+    .preview-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .preview-card {
+      min-height: 98px;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(10, 18, 34, .52);
+      backdrop-filter: blur(14px);
+    }
+
+    .preview-card span {
+      color: var(--cyan);
+      font-size: .7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .preview-card h3 {
+      margin-top: .45rem;
+      font-family: var(--display);
+      font-size: 1.28rem;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+
+    .preview-card p {
+      margin-top: .4rem;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .step {
+      min-height: 230px;
+      padding: 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(10, 18, 34, .66);
+      backdrop-filter: blur(16px);
+    }
+
+    .step b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(64, 227, 255, .28);
+      border-radius: 999px;
+      color: var(--cyan);
+      font-size: .85rem;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-top: 3.3rem;
+      font-family: var(--display);
+      font-size: 1.65rem;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+
+    .step p {
+      margin-top: .75rem;
+      color: var(--muted);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+
+    .work-item {
+      min-height: 300px;
+      grid-column: span 3;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(17, 29, 54, .84), rgba(4, 8, 18, .88));
+    }
+
+    .work-item.large {
+      grid-column: span 6;
+      min-height: 280px;
+    }
+
+    .work-item::before {
+      content: "";
+      position: absolute;
+      right: -20%;
+      top: -24%;
+      width: 62%;
+      height: 62%;
+      background: linear-gradient(135deg, rgba(64, 227, 255, .34), rgba(47, 125, 255, .14));
+      filter: blur(42px);
+      transform: rotate(18deg);
+    }
+
+    .work-meta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .work-meta span:last-child {
+      color: var(--cyan);
+    }
+
+    .work-item h3 {
+      position: relative;
+      max-width: 560px;
+      margin-top: 3.8rem;
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.2vw, 4.4rem);
+      line-height: .94;
+      letter-spacing: -.06em;
+    }
+
+    .work-item p {
+      position: relative;
+      max-width: 620px;
+      margin-top: .75rem;
+      color: var(--soft);
+    }
+
+    .work-actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: 1.2rem;
+    }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: .72rem .9rem;
+      border: 1px solid rgba(185, 214, 255, .18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .045);
+      color: var(--ink);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      transition: background .25s ease, color .25s ease, transform .25s var(--ease);
+    }
+
+    .mini-link:hover {
+      transform: translateY(-2px);
+      background: var(--cyan);
+      color: #02050c;
+    }
+
+    .proof-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, .55fr);
+      gap: 1rem;
+    }
+
+    .proof-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .proof {
+      padding: 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(10, 18, 34, .68);
+      backdrop-filter: blur(16px);
+    }
+
+    .proof span,
+    .tool span {
+      color: var(--cyan);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .proof h3,
+    .tool h3 {
+      margin-top: .8rem;
+      font-family: var(--display);
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .proof p,
+    .tool p {
+      margin-top: .65rem;
+      color: var(--muted);
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .tool {
+      min-height: 150px;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(10, 18, 34, .68);
+    }
+
+    .contact {
+      padding-bottom: 2rem;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(300px, .54fr);
+      gap: 1rem;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid rgba(64, 227, 255, .22);
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(47, 125, 255, .16), rgba(64, 227, 255, .05)),
+        rgba(6, 13, 27, .82);
+      box-shadow: 0 30px 110px rgba(0, 0, 0, .42);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .contact-title {
+      max-width: 740px;
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 6vw, 5.8rem);
+      line-height: .94;
+      letter-spacing: -.07em;
+    }
+
+    .contact-title span { color: var(--cyan); }
+
+    .contact-copy {
+      max-width: 600px;
+      margin-top: 1rem;
+      color: var(--soft);
+      font-size: 1.08rem;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: .75rem;
+      align-content: start;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: .8rem;
+      align-items: center;
+      min-height: 68px;
+      padding: .68rem;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.035);
+      transition: border-color .25s ease, background .25s ease, transform .25s var(--ease);
+    }
+
+    .contact-row:hover {
+      transform: translateY(-2px);
+      border-color: rgba(64, 227, 255, .55);
+      background: rgba(64, 227, 255, .07);
+    }
+
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: rgba(64, 227, 255, .14);
+      color: var(--cyan);
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .contact-label {
+      display: block;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .contact-value {
+      display: block;
+      margin-top: .18rem;
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .lead-form {
+      display: grid;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: .35rem;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: .82rem .9rem;
+      background: rgba(2, 5, 12, .42);
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(64, 227, 255, .08);
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 0 2rem;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.4rem);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+
+    .reveal.is-visible,
+    .hero .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .intro,
+      .preview-grid,
+      .proof-layout,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+      .studio-visual {
+        min-height: 560px;
+      }
+      .service,
+      .service.wide {
+        grid-column: span 6;
+      }
+      .process {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell,
+      .nav {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .nav {
+        top: 10px;
+        border-radius: 18px;
+      }
+
+      .brand span:last-child {
+        max-width: 8.5rem;
+        line-height: 1.05;
+      }
+
+      .nav .button { display: none; }
+
+      .hero {
+        min-height: auto;
+        padding: 7.4rem 0 3rem;
+      }
+
+      .hero h1 {
+        max-width: 23rem;
+        font-size: clamp(2.75rem, 15vw, 4.05rem);
+        line-height: .9;
+      }
+
+      .hero-copy {
+        max-width: 22rem;
+        font-size: .98rem;
+      }
+
+      .studio-visual {
+        min-height: 480px;
+        border-radius: 26px;
+      }
+
+      .monitor {
+        inset: 22px 18px auto;
+        height: 230px;
+        border-radius: 20px;
+      }
+
+      .floating-metric {
+        left: 22px;
+        right: 22px;
+        top: 222px;
+        width: auto;
+      }
+
+      .timeline {
+        left: 18px;
+        right: 18px;
+        bottom: 22px;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .stats,
+      .tools,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .services,
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service,
+      .service.wide,
+      .work-item,
+      .work-item.large {
+        grid-column: auto;
+      }
+
+      .preview-stage {
+        min-height: 360px;
+      }
+
+      .preview-content h3 {
+        margin-top: 5.5rem;
+      }
+
+      .service,
+      .work-item,
+      .step {
+        min-height: 240px;
+      }
+
+      .contact-panel {
+        border-radius: 26px;
+      }
+
+      footer {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="FrameCraft Studio home">
+      <span class="brand-mark">FC</span>
+      <span>FrameCraft Studio</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="button primary" href="https://wa.me/919319503314?text=Hi%20FrameCraft%20Studio%2C%20I%20want%20to%20start%20a%20video%20editing%20project." target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9 9 0 0 0-7.6 13.8L3 22l6.4-1.3A9 9 0 1 0 12 2Zm0 2a7 7 0 0 1 0 14 7.2 7.2 0 0 1-2.2-.4l-.4-.1-3.6.7.8-3.4-.2-.4A7 7 0 0 1 12 4Zm-3 3.8c-.2 0-.5.1-.7.3-.6.6-.9 1.2-.9 2 0 1.5 1.1 3 2.4 4.1 1.4 1.2 3 1.9 4.4 1.9.8 0 1.6-.3 2.1-.9.2-.2.3-.5.3-.7 0-.2-.1-.4-.3-.5l-1.7-.8c-.2-.1-.5 0-.6.2l-.5.7c-.1.2-.4.2-.6.1-.7-.3-1.3-.7-1.9-1.2-.6-.5-1-1.1-1.4-1.8-.1-.2-.1-.4.1-.6l.6-.6c.2-.2.2-.4.1-.6L9.5 8c-.1-.2-.3-.2-.5-.2Z"/></svg>
+      WhatsApp Now
+    </a>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="shell hero-grid">
+      <div>
+        <div class="eyebrow reveal">Blue-chip edits for modern brands</div>
+        <h1 class="reveal">Video editing that makes people <span>stop scrolling.</span></h1>
+        <p class="hero-copy reveal">FrameCraft Studio crafts premium wedding films, AI videos, short-form edits, long-form content, music videos, and commercial ads with a clean, cinematic, conversion-minded finish.</p>
+        <div class="hero-actions reveal">
+          <a class="button primary" href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h11.2l-4.6-4.6L13 6l7 7-7 7-1.4-1.4 4.6-4.6H5v-2Z"/></svg>
+            Book an Edit
+          </a>
+          <a class="button" href="https://wa.me/919319503314?text=Hi%20FrameCraft%20Studio%2C%20I%20want%20a%20quote%20for%20video%20editing." target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9 9 0 0 0-7.6 13.8L3 22l6.4-1.3A9 9 0 1 0 12 2Zm0 2a7 7 0 0 1 0 14 7.2 7.2 0 0 1-2.2-.4l-.4-.1-3.6.7.8-3.4-.2-.4A7 7 0 0 1 12 4Zm-3 3.8c-.2 0-.5.1-.7.3-.6.6-.9 1.2-.9 2 0 1.5 1.1 3 2.4 4.1 1.4 1.2 3 1.9 4.4 1.9.8 0 1.6-.3 2.1-.9.2-.2.3-.5.3-.7 0-.2-.1-.4-.3-.5l-1.7-.8c-.2-.1-.5 0-.6.2l-.5.7c-.1.2-.4.2-.6.1-.7-.3-1.3-.7-1.9-1.2-.6-.5-1-1.1-1.4-1.8-.1-.2-.1-.4.1-.6l.6-.6c.2-.2.2-.4.1-.6L9.5 8c-.1-.2-.3-.2-.5-.2Z"/></svg>
+            WhatsApp Quote
+          </a>
+        </div>
+        <div class="hero-strip reveal" aria-label="Studio highlights">
+          <span class="pill">New Delhi</span>
+          <span class="pill">Premium finish</span>
+          <span class="pill">Fast versions</span>
+          <span class="pill">AI + Motion</span>
+        </div>
+      </div>
+
+      <div class="studio-visual reveal" aria-label="FrameCraft editing system preview">
+        <div class="monitor">
+          <img src="assets/hero-studio.png" alt="Cinematic editing suite preview">
+        </div>
+        <div class="floating-metric">
+          <div class="metric-row"><span>Retention Cut</span><strong>Live</strong></div>
+          <div class="metric-big">24<span>fps</span></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-head"><span>FrameCraft timeline</span><strong>Final polish</strong></div>
+          <div class="tracks" aria-hidden="true">
+            <div class="track"><span style="width: 88%"></span></div>
+            <div class="track"><span></span></div>
+            <div class="track"><span></span></div>
+          </div>
+          <div class="metric-row"><span>Color / Sound / Motion</span><strong>Ready</strong></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Wedding Videos <i></i></span><span>AI Videos <i></i></span><span>Short-form Videos <i></i></span><span>Long-form Videos <i></i></span><span>Music Videos <i></i></span><span>Commercial Ads <i></i></span>
+      <span>Wedding Videos <i></i></span><span>AI Videos <i></i></span><span>Short-form Videos <i></i></span><span>Long-form Videos <i></i></span><span>Music Videos <i></i></span><span>Commercial Ads <i></i></span>
+    </div>
+  </div>
+
+  <main>
+    <section class="section" id="about">
+      <div class="shell intro">
+        <div class="intro-copy reveal">
+          <div class="eyebrow">Agency profile</div>
+          <p><strong>FrameCraft Studio is built for clients who want the edit to feel expensive without making the process complicated.</strong> The studio turns raw clips, brand footage, event coverage, AI concepts, and music-led visuals into finished videos that are easy to approve and ready to publish.</p>
+          <p>Every project is handled like a campaign asset: clear objective, strong first impression, polished sound and color, platform-specific exports, and clean communication from brief to delivery.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b>01</b><span>Brief-first strategy</span></div>
+          <div class="stat"><b>02</b><span>Premium post-production</span></div>
+          <div class="stat"><b>03</b><span>Multi-format delivery</span></div>
+          <div class="stat"><b>04</b><span>Revision-ready workflow</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Services</div>
+            <h2 class="section-title reveal">Different videos. One premium finish.</h2>
+          </div>
+          <p class="section-kicker reveal">A complete editing menu for clients who need high-trust visuals, fast platform delivery, and a final cut that feels intentional.</p>
+        </div>
+
+        <div class="services">
+          <article class="service wide reveal">
+            <div class="service-top"><span>01 / Emotional cinema</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Zm2 2v10h12V7H6Zm2 2h3v3H8V9Zm5 0h3v6h-3V9Z"/></svg></span></div>
+            <div><h3>Wedding videos that feel cinematic, not generic.</h3><p>Highlight films, teaser reels, full ceremonies, music-led storytelling, warm color, clean pacing, and emotional detail.</p></div>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span>02 / AI visuals</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2 9.8 8.1 4 10.3l5.8 2.2L12 19l2.2-6.5 5.8-2.2-5.8-2.2L12 2Zm-7 13-1 3-3 1 3 1 1 3 1-3 3-1-3-1-1-3Zm14 0-1 2-2 1 2 1 1 2 1-2 2-1-2-1-1-2Z"/></svg></span></div>
+            <div><h3>AI Videos</h3><p>Prompt-led ideas, AI B-roll, surreal campaign shots, product visuals, and fast concept testing.</p></div>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span>03 / Scroll stop</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm1 3v8l7-4-7-4Z"/></svg></span></div>
+            <div><h3>Short-form Videos</h3><p>Reels, shorts, captions, hooks, rhythm cuts, UGC ads, food clips, and platform-ready exports.</p></div>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span>04 / Watch time</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v4H4V5Zm0 6h10v8H4v-8Zm12 0h4v8h-4v-8Z"/></svg></span></div>
+            <div><h3>Long-form Videos</h3><p>YouTube, podcasts, interviews, course edits, brand stories, audio cleanup, and viewer-friendly structure.</p></div>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span>05 / Rhythm</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.83V5h12v10a3 3 0 1 1-2-2.83V8H9v10Z"/></svg></span></div>
+            <div><h3>Music Videos</h3><p>Beat sync, performance cuts, speed ramps, color looks, motion accents, and artist-first energy.</p></div>
+          </article>
+          <article class="service wide reveal">
+            <div class="service-top"><span>06 / Campaign engine</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 11v2h4l9 5V6l-9 5H3Zm15-2.6v7.2A4 4 0 0 0 18 8.4Zm2-3.2v13.6a7 7 0 0 0 0-13.6Z"/></svg></span></div>
+            <div><h3>Commercial ads built to explain, sell, and stay polished.</h3><p>Brand promos, product launch clips, creator-style ads, conversion videos, and multiple aspect-ratio deliverables.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="previews">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Work preview</div>
+            <h2 class="section-title reveal">Show the client what the final video will feel like.</h2>
+          </div>
+          <p class="section-kicker reveal">A cleaner, more visual section that explains outcomes without making the website feel like a personal portfolio.</p>
+        </div>
+        <div class="preview-grid">
+          <div class="preview-stage reveal">
+            <div class="preview-content">
+              <div class="eyebrow">Before to final</div>
+              <h3>Raw footage becomes a polished campaign asset.</h3>
+              <p>Every edit moves through structure, rhythm, color, sound, motion, and export versions so the final video feels ready for real clients and real platforms.</p>
+            </div>
+          </div>
+          <div class="preview-list">
+            <article class="preview-card reveal"><span>Wedding</span><h3>Emotional teaser + full film</h3><p>Soft pacing, cinematic music, natural color, and family-friendly delivery.</p></article>
+            <article class="preview-card reveal"><span>Commercial</span><h3>Ad cut + short variants</h3><p>Fast hook, product clarity, clean CTA, and multiple ratios for campaigns.</p></article>
+            <article class="preview-card reveal"><span>Creator</span><h3>Weekly reels system</h3><p>Repeatable captions, rhythm, hooks, and visual style for consistent posting.</p></article>
+            <article class="preview-card reveal"><span>AI video</span><h3>Concept to visual sequence</h3><p>AI B-roll ideas, prompt direction, surreal scenes, and polished assembly.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Our work</div>
+            <h2 class="section-title reveal">See the editing style before you book.</h2>
+          </div>
+          <p class="section-kicker reveal">Selected work links for clients who want to check the finish, pacing, and creative direction before starting a project.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-item large reveal">
+            <div class="work-meta"><span>Complete collection</span><span>Behance</span></div>
+            <div>
+              <h3>Browse the full FrameCraft editing portfolio.</h3>
+              <p>Reels, UGC ads, AI visuals, music video edits, motion graphics, and social-first video work in one place.</p>
+              <div class="work-actions">
+                <a class="mini-link" href="https://www.behance.net/jagjeetsingh66" target="_blank" rel="noreferrer">View All Work</a>
+              </div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-meta"><span>Short-form</span><span>Reels</span></div>
+            <div>
+              <h3>Fast hooks and social pacing.</h3>
+              <p>Short-form edits with caption treatment, rhythm cuts, transitions, and platform-ready polish.</p>
+              <div class="work-actions">
+                <a class="mini-link" href="https://www.behance.net/gallery/249534371/short-form-reels" target="_blank" rel="noreferrer">View Reels</a>
+              </div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-meta"><span>Brand ads</span><span>UGC</span></div>
+            <div>
+              <h3>Creator-style ads with premium finish.</h3>
+              <p>Product clips, promotional videos, and UGC-style edits that stay clean, sharp, and easy to publish.</p>
+              <div class="work-actions">
+                <a class="mini-link" href="https://www.behance.net/gallery/249533987/UGC-Ads" target="_blank" rel="noreferrer">View Ads</a>
+              </div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-meta"><span>Music video</span><span>Rhythm</span></div>
+            <div>
+              <h3>Beat-led cuts for artists.</h3>
+              <p>Music video editing with sync, motion, color, and performance energy for the final release.</p>
+              <div class="work-actions">
+                <a class="mini-link" href="https://youtu.be/Or7A11-Yt1w?si=D9_qc2FKpKlCfXap" target="_blank" rel="noreferrer">Watch Video</a>
+              </div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-meta"><span>Start yours</span><span>Quote</span></div>
+            <div>
+              <h3>Want your video to match this level?</h3>
+              <p>Send the project type, reference, deadline, and footage status. FrameCraft will suggest the best editing lane.</p>
+              <div class="work-actions">
+                <a class="mini-link" href="https://wa.me/919319503314?text=Hi%20FrameCraft%20Studio%2C%20I%20saw%20your%20work%20and%20want%20a%20video%20editing%20quote." target="_blank" rel="noreferrer">Get Quote</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Process</div>
+            <h2 class="section-title reveal">A clean workflow from raw footage to final delivery.</h2>
+          </div>
+        </div>
+        <div class="process">
+          <article class="step reveal"><b>01</b><h3>Brief lock</h3><p>We define the audience, goal, reference style, platform sizes, footage status, and deadline.</p></article>
+          <article class="step reveal"><b>02</b><h3>Story build</h3><p>The edit is shaped around emotion, hook, offer, watch time, beat, or brand message.</p></article>
+          <article class="step reveal"><b>03</b><h3>Premium polish</h3><p>Color, sound, motion, AI visuals, captions, VFX, pacing, and platform formatting come together.</p></article>
+          <article class="step reveal"><b>04</b><h3>Version drop</h3><p>You receive clean exports for vertical, widescreen, teaser, full edit, ads, and social delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Packages</div>
+            <h2 class="section-title reveal">Choose the editing lane that fits your project.</h2>
+          </div>
+          <p class="section-kicker reveal">FrameCraft sells clear outcomes for different client needs, from campaign drops to emotional films and repeatable content systems.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-item large reveal">
+            <div class="work-meta"><span>Launch kit</span><span>Ads + reels</span></div>
+            <div>
+              <h3>Campaign-ready videos for brands that need speed and polish.</h3>
+              <p>Commercial ads, product promos, UGC-style edits, short-form variants, captions, and platform exports designed to support a launch or monthly content push.</p>
+              <div class="work-actions"><a class="mini-link" href="#contact">Request Launch Kit</a></div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-meta"><span>Memory film</span><span>Weddings</span></div>
+            <div>
+              <h3>Cinematic wedding edits with emotional pacing.</h3>
+              <p>Teasers, highlights, reels, full ceremony edits, music-led storytelling, color grade, sound polish, and elegant delivery.</p>
+              <div class="work-actions"><a class="mini-link" href="#contact">Plan Wedding Edit</a></div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-meta"><span>Creator engine</span><span>Social</span></div>
+            <div>
+              <h3>Consistent short-form output without the messy timeline.</h3>
+              <p>Weekly reels, shorts, hooks, captions, sound-led cuts, AI B-roll options, and repeatable visual systems for creators and teams.</p>
+              <div class="work-actions"><a class="mini-link" href="#contact">Build Content System</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="shell proof-layout">
+        <div>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow reveal">Why clients stay</div>
+              <h2 class="section-title reveal">An agency feel without agency confusion.</h2>
+            </div>
+          </div>
+          <div class="proof-list">
+            <article class="proof reveal"><span>Clear scope</span><h3>You know exactly what is being delivered.</h3><p>Each project starts with video type, length, platform, reference style, deadline, and export needs locked before editing begins.</p></article>
+            <article class="proof reveal"><span>Premium finish</span><h3>Every cut gets color, sound, motion, and pacing attention.</h3><p>The goal is not just to assemble footage, but to make the video feel finished, branded, and client-ready.</p></article>
+            <article class="proof reveal"><span>Delivery system</span><h3>Final files arrive in usable formats.</h3><p>Vertical, widescreen, teaser, full version, ad variants, captioned exports, and social-ready formats can be prepared for the campaign.</p></article>
+          </div>
+        </div>
+        <div class="tools">
+          <article class="tool reveal"><span>01</span><h3>Editing</h3><p>Story, pacing, rhythm, structure, and clean cuts.</p></article>
+          <article class="tool reveal"><span>02</span><h3>Motion</h3><p>Titles, graphics, transitions, visual accents.</p></article>
+          <article class="tool reveal"><span>03</span><h3>Color</h3><p>Correction, mood, consistency, cinematic finishing.</p></article>
+          <article class="tool reveal"><span>04</span><h3>AI Assist</h3><p>Concepts, B-roll ideas, visual experiments, speed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="shell contact-panel">
+        <div class="reveal">
+          <div class="eyebrow">Start a project</div>
+          <h2 class="contact-title">Bring the footage. We will build the <span>premium cut.</span></h2>
+          <p class="contact-copy">Send your brief, reference, deadline, footage status, and platform target. FrameCraft Studio will shape the edit around the result you want: emotion, retention, sales, or brand trust.</p>
+          <form class="lead-form" action="https://formspree.io/f/xjgzdnwy" method="POST">
+            <input type="hidden" name="_subject" value="New FrameCraft Studio project inquiry">
+            <input type="hidden" name="source" value="FrameCraft Studio website">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="client_name" autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="client_email" type="email" autocomplete="email" placeholder="your@email.com" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" name="client_phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000">
+            </div>
+            <div class="field">
+              <label for="service">Video type</label>
+              <select id="service" name="video_type">
+                <option>Wedding video</option>
+                <option>AI video</option>
+                <option>Short-form video</option>
+                <option>Long-form video</option>
+                <option>Music video</option>
+                <option>Commercial ad</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Project details</label>
+              <textarea id="message" name="project_details" placeholder="Tell us the goal, deadline, footage status, and reference style." required></textarea>
+            </div>
+            <button class="button primary" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5v6.6l10 1.9-10 1.9v6.6Z"/></svg>
+              Send Brief
+            </button>
+            <p class="form-note">Submissions go to your Formspree inbox and can be exported to Excel/CSV.</p>
+          </form>
+        </div>
+        <div class="contact-list reveal">
+          <a class="contact-row" href="mailto:Jagjeetsingh875072@gmail.com?subject=FrameCraft%20Studio%20Project%20Inquiry">
+            <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg></span>
+            <span><span class="contact-label">Email</span><span class="contact-value">Jagjeetsingh875072@gmail.com</span></span>
+          </a>
+          <a class="contact-row" href="https://wa.me/919319503314?text=Hi%20FrameCraft%20Studio%2C%20I%20want%20to%20discuss%20a%20video%20editing%20project." target="_blank" rel="noreferrer">
+            <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z"/></svg></span>
+            <span><span class="contact-label">WhatsApp</span><span class="contact-value">+91 93195 03314</span></span>
+          </a>
+          <a class="contact-row" href="https://www.linkedin.com/in/jagjeet-singh-4224b9390" target="_blank" rel="noreferrer">
+            <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3-1.9 0-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></span>
+            <span><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/jagjeet-singh</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>2026 FrameCraft Studio. All rights reserved.</span>
+    <span>New Delhi, India / Remote worldwide</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index * 35, 220)}ms`;
+      observer.observe(item);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</body>
+</html>
